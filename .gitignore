@@ -1,0 +1,1 @@
+.env\n.env.*\n__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.pytest_cache/\nartifacts/*.joblib\nartifacts/chroma_db/\n*.log\n.DS_Store\nThumbs.db\n.vscode/\n.idea/\n

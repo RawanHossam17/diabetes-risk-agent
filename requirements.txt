@@ -1,0 +1,1 @@
+langgraph\nlangchain\nlangchain-core\nlangchain-openai\npandas\nnumpy\nscikit-learn\njoblib\nchromadb\nsentence-transformers\nneo4j\nstreamlit\npython-dotenv\npydantic\npytest\n
