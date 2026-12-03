@@ -1,8 +1,13 @@
-"""Member 1: shared LangGraph state."""
-from typing import TypedDict, Annotated, Any
+from typing import Annotated, Optional, TypedDict
+
+from langchain_core.messages import BaseMessage
 from langgraph.graph.message import add_messages
 
+
 class AgentState(TypedDict):
-    messages: Annotated[list, add_messages]
-    tool_results: list[dict[str, Any]]
-    iteration_count: int
+    messages: Annotated[list[BaseMessage], add_messages]
+    iteration_count: int           
+    max_iterations: int         
+    tool_results: list[dict]   
+    execution_log: list[dict]      
+    last_tool_error: Optional[str] 
