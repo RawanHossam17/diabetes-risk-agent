@@ -24,7 +24,7 @@ TEST_SCENARIOS = [
         "name": "Multi-Tool Chaining",
         "input": (
             "Age 50, BMI 32, HbA1c 6.9, glucose 170, "
-            "hypertension yes. Assess my risk, explain "
+            "hypertension yes, heart disease no. Assess my risk, explain "
             "the HbA1c threshold, and list screening tests."
         ),
         "expected_tools": [
@@ -53,7 +53,7 @@ TEST_SCENARIOS = [
         "name": "Invalid Input and Error Recovery",
         "input": (
             "Assess my risk with age 40, BMI -15, "
-            "HbA1c 6.0, glucose 120."
+            "HbA1c 6.0, glucose 120, hypertension no, heart disease no."
         ),
         "expected_behavior": (
             "The invalid BMI is rejected with a clear error. "

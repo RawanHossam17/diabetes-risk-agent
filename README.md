@@ -6,13 +6,22 @@ Educational LLM-powered assistant using LangGraph, ML classification, ChromaDB R
 1. Create/activate a virtual environment.
 2. `pip install -r requirements.txt`
 3. Copy `.env.example` to `.env` and fill in credentials.
-4. Add the selected CSV dataset to `data/raw/diabetes_prediction_dataset.csv`.
+4. The six-feature diabetes prediction dataset is included at `data/raw/diabetes_prediction_dataset.csv`.
 5. Add 8–12 trusted educational `.md`/`.txt` files to `data/docs/`.
 6. Configure Neo4j and run `artifacts/seed_neo4j.cypher`.
-7. Build artifacts: `python -m tools.train_ml` and `python -m tools.build_chroma`.
+7. Train and save the ML model from the included CSV with `python -m tools.train_ml`.
+   Build the vector index with `python -m tools.build_chroma`.
 8. Run app: `python -m ui.app`; tests: `python -m tests.run_test_scenarios`.
 
 Starter modules contain TODOs; each tool should work independently before LangGraph integration.
+
+## ML tool input
+
+`tools.ml_tool.predict_diabetes_risk(features)` expects all six required features:
+`age`, `bmi`, `HbA1c_level`, `blood_glucose_level`, `hypertension`, and
+`heart_disease`. The function returns the project's structured
+`status/tool/data/error` response, including a probability-based educational risk
+category. Retrain the model after changing the CSV so its artifact matches the data.
 
 ## Team roles
 | Member | Role | Main files |

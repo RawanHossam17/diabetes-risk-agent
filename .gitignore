@@ -1,6 +1,15 @@
-.env\n.env.*\n__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.pytest_cache/\nartifacts/*.joblib\nartifacts/chroma_db/\n*.log\n.DS_Store\nThumbs.db\n.vscode/\n.idea/\n
 .env
+.env.*
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+.pytest_cache/
+artifacts/*.joblib
+!artifacts/diabetes_model.joblib
+artifacts/chroma_db/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
