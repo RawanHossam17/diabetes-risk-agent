@@ -73,6 +73,10 @@ def test_vector_success():
 
 def test_graph_unavailable_is_structured_error(monkeypatch):
     """Simulates Neo4j being down / env vars missing (Test Scenario 4)."""
+    # graph_tool calls load_dotenv() at import time; disable it so the test's
+    # deleted variables are not silently restored from the developer's .env.
+    import dotenv
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *args, **kwargs: None)
     for key in ("NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "NEO4J_DATABASE"):
         monkeypatch.delenv(key, raising=False)
     import sys
