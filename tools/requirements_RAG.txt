@@ -1,0 +1,5 @@
+# Already installed in the team conda env (versions from conda list):
+chromadb==0.5.23
+sentence-transformers==3.3.1
+langchain-text-splitters==0.3.4
+pymupdf>=1.24.3
