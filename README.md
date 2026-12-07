@@ -11,9 +11,21 @@ Educational LLM-powered assistant using LangGraph, ML classification, ChromaDB R
 6. Configure Neo4j and run `artifacts/seed_neo4j.cypher`.
 7. Train and save the ML model from the included CSV with `python -m tools.train_ml`.
    Build the vector index with `python -m tools.build_chroma`.
-8. Run app: `python -m ui.app`; tests: `python -m tests.run_test_scenarios`.
+8. Run the app: `python -m ui.app` (Streamlit chat) or `python -m ui.app --cli` (terminal).
+   Run the QA scenarios: `python -m tests.run_test_scenarios` (see *Running the app and tests* below).
 
-Starter modules contain TODOs; each tool should work independently before LangGraph integration.
+## Running the app and tests
+
+| Command | What it does |
+|---|---|
+| `python -m ui.app` | Streamlit chat; every answer has an expandable per-iteration "Agent steps" log |
+| `python -m ui.app --cli` | Terminal chat (`/new`, `/log`, `/quit`) |
+| `python -m tests.run_test_scenarios` | **Live** run of the five required scenarios with the real LLM and tools (needs `OPENAI_API_KEY`, Neo4j, Chroma). Writes `logs/test_logs.json`; exit code 1 on any failure |
+| `python -m tests.run_test_scenarios --mock` | Offline run with a scripted LLM and stub Chroma/Neo4j (real ML tool). Writes `logs/test_logs_mock.json` |
+| `python -m pytest tests` | Offline unit tests: scenario checks (including that they fail on bad behaviour), runner, logger, UI |
+
+Chat sessions are logged to `logs/session_logs.json`, which is git-ignored because it contains the health values users type in.
+TC05 depends on the model choosing to keep calling tools; if the agent finishes early the runner passes it with a note that the limit was not reached.
 
 ## ML tool input
 

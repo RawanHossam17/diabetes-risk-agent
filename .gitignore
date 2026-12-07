@@ -12,3 +12,7 @@ artifacts/chroma_db/
 Thumbs.db
 .vscode/
 .idea/
+
+# chat-session logs contain user-entered health values
+logs/session_logs.json
+logs/test_logs_mock.json
