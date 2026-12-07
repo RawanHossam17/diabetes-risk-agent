@@ -401,5 +401,383 @@
     "final_answer": "**Common symptoms of Type 2 Diabetes**\n\n- Frequent urination (polyuria)  \n- Increased thirst (polydipsia)  \n- Increased hunger (polyphagia)  \n- Unexplained weight loss or difficulty losing weight 【source: Symptoms_of_Diabetes___Diabetes___CDC.pdf, page 1】  \n- Fatigue or feeling unusually tired【source: Symptoms_of_Diabetes___Diabetes___CDC.pdf, page 1】  \n- Irritability or mood changes【source: Symptoms_of_Diabetes___Diabetes___CDC.pdf, page 1】  \n- Blurry vision【source: Symptoms_of_Diabetes___Diabetes___CDC.pdf, page 1】  \n- Recurrent urinary‑tract infections (UTIs) or yeast infections【source: Symptoms_of_Diabetes___Diabetes___CDC.pdf, page 1】  \n\n*Additional notes*  \n- Symptoms of Type 2 diabetes often develop slowly and may be mild, so many people do not notice them for years【source: Diabetes.pdf, page 3】.  \n- Because the early signs can be subtle, it’s important to be aware of these symptoms, especially if you have risk factors such as overweight, family history, or sedentary lifestyle.  ",
     "test_type": "manual_ui_integration",
     "scenario_id": "UI-SMOKE-01"
+  },
+  {
+    "timestamp": "2026-12-07T17:51:17.909738+00:00",
+    "iteration": 1,
+    "action": "llm_error",
+    "status": "error",
+    "result": {
+      "tool_output": "OPENAI_API_KEY is empty. Add it to the .env file and restart the app."
+    },
+    "thread_id": "77a631ea4dd0",
+    "user_input": "What are the common symptoms of Type 2 Diabetes?",
+    "final_answer": "⚠️ Something went wrong: OPENAI_API_KEY is empty. Add it to the .env file and restart the app."
+  },
+  {
+    "timestamp": "2026-12-07T17:53:45.329973+00:00",
+    "iteration": 1,
+    "action": "llm_error",
+    "status": "error",
+    "result": {
+      "tool_output": "Error code: 401 - Incorrect API key provided: \\nLLM_MO*******************************************************************************************************************************************************************************************************mini. You can find your API key at https://platform.openai.com/account/api-keys."
+    },
+    "thread_id": "a2159e307f8e",
+    "user_input": "What are the common symptoms of Type 2 Diabetes?",
+    "final_answer": "Sorry, the language model is unavailable: Error code: 401 - Incorrect API key provided: \\nLLM_MO*******************************************************************************************************************************************************************************************************mini. You can find your API key at https://platform.openai.com/account/api-keys."
+  },
+  {
+    "timestamp": "2026-12-07T18:45:05.336190+00:00",
+    "iteration": 1,
+    "action": "llm_error",
+    "status": "error",
+    "result": {
+      "tool_output": "Error code: 401 - Incorrect API key provided: gsk_6Zqi********************************************NVs1. You can find your API key at https://platform.openai.com/account/api-keys."
+    },
+    "thread_id": "7c14e18e6d83",
+    "user_input": "What are the common symptoms of Type 2 Diabetes?",
+    "final_answer": "Sorry, the language model is unavailable: Error code: 401 - Incorrect API key provided: gsk_6Zqi********************************************NVs1. You can find your API key at https://platform.openai.com/account/api-keys."
+  },
+  {
+    "timestamp": "2026-12-07T18:49:52.935536+00:00",
+    "iteration": 1,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "query_medical_graph",
+      "tool_input": {
+        "entity_name": "Type 2 Diabetes",
+        "query_type": "symptoms_of"
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "query_medical_graph",
+        "data": [
+          {
+            "condition": "Type 2 Diabetes",
+            "results": [
+              "Frequent Urination",
+              "Increased Thirst",
+              "Increased Hunger",
+              "Unintentional Weight Loss",
+              "Fatigue",
+              "Irritability or Mood Changes",
+              "Blurred Vision",
+              "Frequent Infections"
+            ]
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "0d2756562616"
+  },
+  {
+    "timestamp": "2026-12-07T18:49:52.935872+00:00",
+    "iteration": 2,
+    "action": "finish_or_ask_user",
+    "status": "success",
+    "result": {},
+    "thread_id": "0d2756562616",
+    "user_input": "What are the common symptoms of Type 2 Diabetes?",
+    "final_answer": "**Common symptoms of Type 2 Diabetes**\n\n- Frequent urination  \n- Increased thirst  \n- Increased hunger  \n- Unintentional weight loss  \n- Fatigue  \n- Irritability or mood changes  \n- Blurred vision  \n- Frequent infections  \n\n*Source: Medical knowledge graph query for “symptoms_of” Type 2 Diabetes.*"
+  },
+  {
+    "timestamp": "2026-12-07T18:51:31.642557+00:00",
+    "iteration": 1,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "search_diabetes_docs",
+      "tool_input": {
+        "query": "HbA1c range for prediabetes",
+        "top_k": 3
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "search_diabetes_docs",
+        "data": [
+          {
+            "content": "What is HbA1C? The A1C, or hemoglobin (Hb) A1C, test is one of the commonly used tests to diagnose prediabetes and diabetes. It’s a simple blood test you get from a health care provider that measures your average blood sugar levels over the past 3 months. A normal A1C level is below 5.7%, a level of 5.7% to 6.4% indicates prediabetes, and a level of 6.5% or more indicates diabetes.",
+            "source": "On-your-way-to-preventing-type-2-diabetes.pdf",
+            "topic": "prevention",
+            "page": 6,
+            "distance": 0.2357
+          },
+          {
+            "content": "First Stop: Set a Weight Loss Goal\n\nWith your starting point in mind, set a weight loss goal. If you are overweight and have prediabetes, shedding just 5% of your weight can help reverse prediabetes.\n\nYou may not be able to lose 5% of your body weight, but by eating well and being more active, you may be able to lower your HbA1C, or just A1C. You have options to be successful.",
+            "source": "On-your-way-to-preventing-type-2-diabetes.pdf",
+            "topic": "prevention",
+            "page": 6,
+            "distance": 0.3909
+          },
+          {
+            "content": "Table. Diagnosis: Normal; A1C: below 5.7%; Fasting Plasma Glucose: 99 mg/dL or below; Oral Glucose Tolerance Test*: 139 mg/dL or below; Random Plasma Glucose Test‡: N/A | Diagnosis: Prediabetes; A1C: 5.7% to 6.4%; Fasting Plasma Glucose: 100 to 125 mg/dL; Oral Glucose Tolerance Test*: 140 to 199 mg/dL; Random Plasma Glucose Test‡: N/A |",
+            "source": "Diabetes_Tests___Diagnosis_-_NIDDK.pdf",
+            "topic": "screening",
+            "page": 5,
+            "distance": 0.4071
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "0d2756562616"
+  },
+  {
+    "timestamp": "2026-12-07T18:51:31.642867+00:00",
+    "iteration": 2,
+    "action": "finish_or_ask_user",
+    "status": "success",
+    "result": {},
+    "thread_id": "0d2756562616",
+    "user_input": "What HbA1c level indicates prediabetes?",
+    "final_answer": "**HbA1c level indicating prediabetes**\n\n- An HbA1c result **between 5.7 % and 6.4 %** is classified as prediabetes.  \n\n*Sources*  \n- “On‑your‑way‑to‑preventing‑type‑2‑diabetes.pdf,” page 6 – defines the prediabetes range as 5.7 %–6.4 %【0†content】.  \n- “Diabetes_Tests___Diagnosis_-_NIDDK.pdf,” page 5 – lists the same HbA1c range for prediabetes【2†content】."
+  },
+  {
+    "timestamp": "2026-12-07T18:52:34.261405+00:00",
+    "iteration": 1,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "predict_diabetes_risk",
+      "tool_input": {
+        "age": 50,
+        "blood_glucose_level": 170,
+        "bmi": 32,
+        "hba1c_level": 6.9,
+        "heart_disease": 0,
+        "hypertension": 1
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "predict_diabetes_risk",
+        "data": {
+          "risk_category": "High",
+          "probability": 0.99,
+          "inputs_used": {
+            "age": 50.0,
+            "bmi": 32.0,
+            "HbA1c_level": 6.9,
+            "blood_glucose_level": 170.0,
+            "hypertension": 1.0,
+            "heart_disease": 0.0
+          }
+        },
+        "disclaimer": "Educational risk estimate only; not a medical diagnosis.",
+        "error": null
+      }
+    },
+    "thread_id": "2590256d9ffc"
+  },
+  {
+    "timestamp": "2026-12-07T18:52:34.261711+00:00",
+    "iteration": 2,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "search_diabetes_docs",
+      "tool_input": {
+        "query": "lifestyle changes to reduce diabetes risk",
+        "top_k": 3
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "search_diabetes_docs",
+        "data": [
+          {
+            "content": "Look ahead. We hope this guide has helped you get started down the road to not only preventing type 2 diabetes, but also having more energy, better checkups, and better mental health.\n\nMaking lifestyle changes can take time, but if you add in small steps towards your goals every week, you can start to make living healthy a habit.\n\nCS324366-B",
+            "source": "On-your-way-to-preventing-type-2-diabetes.pdf",
+            "topic": "prevention",
+            "page": 15,
+            "distance": 0.2368
+          },
+          {
+            "content": "By making some healthy changes, including eating healthier and getting active, you can prevent or delay type 2 diabetes and improve your physical and mental health overall.",
+            "source": "On-your-way-to-preventing-type-2-diabetes.pdf",
+            "topic": "prevention",
+            "page": 3,
+            "distance": 0.2792
+          },
+          {
+            "content": "Diabetes can be treated with diet, physical activity and medication, and its consequences avoided through regular screening for complications and timely treatment.",
+            "source": "Diabetes.pdf",
+            "topic": "overview",
+            "page": 1,
+            "distance": 0.3064
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "2590256d9ffc"
+  },
+  {
+    "timestamp": "2026-12-07T18:52:34.262004+00:00",
+    "iteration": 3,
+    "action": "finish_or_ask_user",
+    "status": "success",
+    "result": {},
+    "thread_id": "2590256d9ffc",
+    "user_input": "Age 50, BMI 32, HbA1c 6.9, glucose 170, hypertension yes, heart disease no. Assess my risk.",
+    "final_answer": "**Your estimated diabetes risk:** **High** (≈ 99 % probability)  \n\n**How this estimate was derived**  \nThe risk model used the six health values you provided:\n\n- Age = 50 years  \n- Body‑mass index (BMI) = 32 kg/m²  \n- HbA1c = 6.9 %  \n- Fasting blood glucose = 170 mg/dL  \n- Hypertension = yes (1)  \n- Heart disease = no (0)\n\nThese inputs produced a **High** risk category with a 0.99 probability (tool: *predict_diabetes_risk*).\n\n---\n\n### What you can do next (lifestyle actions that reduce diabetes risk)\n\n| Action | Why it helps | Practical tip |\n|--------|--------------|---------------|\n| **Adopt a healthier eating pattern** – focusing on whole grains, vegetables, fruits, lean proteins, and limiting sugary drinks and processed foods. | Improves blood‑glucose control and helps with weight loss. | Plan meals around the plate method (½ non‑starchy veg, ¼ lean protein, ¼ whole grains) and keep sugary snacks to occasional treats. |\n| **Increase physical activity** – aim for at least 150 minutes of moderate‑intensity aerobic activity per week (e.g., brisk walking) plus muscle‑strengthening on 2 + days. | Enhances insulin sensitivity and supports weight reduction. | Start with 10‑minute walks after meals and gradually build up; use a pedometer or phone app to track steps. |\n| **Gradual weight loss** – even a 5‑10 % reduction in body weight can markedly lower diabetes risk. | Directly lowers BMI and improves blood‑pressure and glucose levels. | Set realistic goals (e.g., lose 1 lb per week) and combine diet changes with regular activity. |\n| **Regular health monitoring** – keep blood‑pressure, cholesterol, and glucose checks up‑to‑date; discuss screening for pre‑diabetes/diabetes with your clinician. | Early detection allows timely lifestyle or medical interventions. | Schedule a check‑up at least annually; ask for a fasting glucose or HbA1c test. |\n\nThese recommendations are drawn from CDC‑style prevention guidance that emphasizes “making healthy changes, including eating healthier and getting active, to prevent or delay type 2 diabetes”【source: On-your-way-to-preventing-type-2-diabetes.pdf, page 3】 and further encourages “adding small steps each week to make living healthy a habit”【source: On-your-way-to-preventing-type-2-diabetes.pdf, page 15】.\n\n---\n\n### Next steps\n\n1. **Talk with a healthcare professional** about your high‑risk estimate. They can confirm the result, order appropriate screening tests (e.g., fasting glucose, oral‑glucose tolerance test), and tailor a prevention plan.  \n2. **Start small, sustainable changes**—for example, replace one sugary beverage per day with water and add a 15‑minute walk after dinner.  \n3. **Track progress** (weight, activity, diet) to stay motivated and adjust as needed.\n\n---\n\n**Disclaimer:** This is an educational estimate, not a medical diagnosis. Please consult a qualified healthcare professional for personalized advice and appropriate testing."
+  },
+  {
+    "timestamp": "2026-12-07T18:55:10.204484+00:00",
+    "iteration": 1,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "query_medical_graph",
+      "tool_input": {
+        "entity_name": "Type 2 Diabetes",
+        "query_type": "symptoms_of"
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "query_medical_graph",
+        "data": [
+          {
+            "condition": "Type 2 Diabetes",
+            "results": [
+              "Frequent Urination",
+              "Increased Thirst",
+              "Increased Hunger",
+              "Unintentional Weight Loss",
+              "Fatigue",
+              "Irritability or Mood Changes",
+              "Blurred Vision",
+              "Frequent Infections"
+            ]
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "a88df1213a70"
+  },
+  {
+    "timestamp": "2026-12-07T18:55:10.204801+00:00",
+    "iteration": 2,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "search_diabetes_docs",
+      "tool_input": {
+        "query": "HbA1c prediabetes threshold 6.0 6.4 ADA",
+        "top_k": 3
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "search_diabetes_docs",
+        "data": [
+          {
+            "content": "What is HbA1C? The A1C, or hemoglobin (Hb) A1C, test is one of the commonly used tests to diagnose prediabetes and diabetes. It’s a simple blood test you get from a health care provider that measures your average blood sugar levels over the past 3 months. A normal A1C level is below 5.7%, a level of 5.7% to 6.4% indicates prediabetes, and a level of 6.5% or more indicates diabetes.",
+            "source": "On-your-way-to-preventing-type-2-diabetes.pdf",
+            "topic": "prevention",
+            "page": 6,
+            "distance": 0.2605
+          },
+          {
+            "content": "Table. Diagnosis: Normal; A1C: below 5.7%; Fasting Plasma Glucose: 99 mg/dL or below; Oral Glucose Tolerance Test*: 139 mg/dL or below; Random Plasma Glucose Test‡: N/A | Diagnosis: Prediabetes; A1C: 5.7% to 6.4%; Fasting Plasma Glucose: 100 to 125 mg/dL; Oral Glucose Tolerance Test*: 140 to 199 mg/dL; Random Plasma Glucose Test‡: N/A |",
+            "source": "Diabetes_Tests___Diagnosis_-_NIDDK.pdf",
+            "topic": "screening",
+            "page": 5,
+            "distance": 0.3596
+          },
+          {
+            "content": "Diagnosis: Diabetes; A1C: 6.5% or above; Fasting Plasma Glucose: 126 mg/dL or above; Oral Glucose Tolerance Test*: 200 mg/dL or above; Random Plasma Glucose Test‡: 200 mg/dL or above",
+            "source": "Diabetes_Tests___Diagnosis_-_NIDDK.pdf",
+            "topic": "screening",
+            "page": 5,
+            "distance": 0.3796
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "a88df1213a70"
+  },
+  {
+    "timestamp": "2026-12-07T18:55:10.205028+00:00",
+    "iteration": 3,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "search_diabetes_docs",
+      "tool_input": {
+        "query": "lifestyle changes prediabetes prevention diet exercise",
+        "top_k": 3
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "search_diabetes_docs",
+        "data": [
+          {
+            "content": "Studies have shown that people with prediabetes who lose weight and increase their physical activity can prevent or delay •• type 2 diabetes and in some cases return their blood glucose levels to normal.",
+            "source": "National_Diabetes_Fact_Sheet.pdf",
+            "topic": "complications",
+            "page": 5,
+            "distance": 0.2338
+          },
+          {
+            "content": "General information (continued)\n\nPrevention or delay of type 2 diabetes\n\nThe Diabetes Prevention Program (DPP), a large prevention study of people at high risk for diabetes, showed that lifestyle •• intervention to lose weight and increase physical activity reduced the development of type 2 diabetes by 58% during a 3-year period. The reduction was even greater, 71%, among adults aged 60 years or older.",
+            "source": "National_Diabetes_Fact_Sheet.pdf",
+            "topic": "complications",
+            "page": 12,
+            "distance": 0.3537
+          },
+          {
+            "content": "Diabetes can be treated with diet, physical activity and medication, and its consequences avoided through regular screening for complications and timely treatment.",
+            "source": "Diabetes.pdf",
+            "topic": "overview",
+            "page": 1,
+            "distance": 0.3856
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "a88df1213a70"
+  },
+  {
+    "timestamp": "2026-12-07T18:55:10.205229+00:00",
+    "iteration": 4,
+    "action": "call_tool",
+    "status": "success",
+    "result": {
+      "tool_name": "query_medical_graph",
+      "tool_input": {
+        "entity_name": "Type 2 Diabetes",
+        "query_type": "screening_tests_for"
+      },
+      "tool_output": {
+        "status": "success",
+        "tool": "query_medical_graph",
+        "data": [
+          {
+            "condition": "Type 2 Diabetes",
+            "results": [
+              "A1C Test",
+              "Fasting Plasma Glucose (FPG)",
+              "Oral Glucose Tolerance Test (OGTT)",
+              "Random Plasma Glucose"
+            ]
+          }
+        ],
+        "error": null
+      }
+    },
+    "thread_id": "a88df1213a70"
+  },
+  {
+    "timestamp": "2026-12-07T18:55:10.205407+00:00",
+    "iteration": 5,
+    "action": "finish_or_ask_user",
+    "status": "success",
+    "result": {},
+    "thread_id": "a88df1213a70",
+    "user_input": "I have frequent thirst and urination. My HbA1c is 6.1%. What could these mean, and what should I do?",
+    "final_answer": "**What your symptoms and HbA1c result may indicate**\n\n- **Frequent thirst and urination** are classic symptoms of elevated blood‑sugar levels. The medical‑knowledge graph lists these among the common signs of **type 2 diabetes** (e.g., “Frequent Urination”, “Increased Thirst”)【query_medical_graph】.  \n- An **HbA1c of 6.1 %** falls within the range that health organizations define as **prediabetes** (5.7 % – 6.4 %). The ADA‑aligned document states: “a level of 5.7 % to 6.4 % indicates prediabetes”【search_diabetes_docs】.  \n\nTogether, these findings suggest you may be in the prediabetes stage, where blood‑sugar control is beginning to slip but has not yet reached the diagnostic threshold for diabetes (≥ 6.5 % HbA1c)【search_diabetes_docs】.\n\n**What you can do next**\n\n1. **Confirm the assessment with a healthcare professional**  \n   - Ask for a full diabetes screening panel, which typically includes the **A1C test**, **fasting plasma glucose**, **oral glucose tolerance test (OGTT)**, or a **random plasma glucose** measurement【query_medical_graph】.  \n   - Your clinician can interpret the results in the context of your overall health, family history, and any other risk factors.\n\n2. **Lifestyle changes that have been shown to lower the risk of progressing to type 2 diabetes**  \n   - **Weight loss** (even modest, 5‑7 % of body weight) and **increased physical activity** can prevent or delay diabetes in people with prediabetes【search_diabetes_docs】.  \n   - The Diabetes Prevention Program (DPP) demonstrated a **58 % reduction** in diabetes development with a structured lifestyle program, and a **71 % reduction** among adults ≥ 60 years【search_diabetes_docs】.  \n   - Practical steps:  \n     - Aim for at least **150 minutes of moderate‑intensity aerobic activity per week** (e.g., brisk walking).  \n     - Incorporate **strength‑training** on 2‑3 days per week.  \n     - Choose a **balanced diet** rich in vegetables, whole grains, lean proteins, and limited in added sugars and refined carbs.  \n     - Monitor portion sizes and consider a **calorie‑controlled eating plan** if weight loss is needed.\n\n3. **Monitor symptoms**  \n   - Keep a log of thirst, urination frequency, and any new symptoms (e.g., fatigue, blurred vision). If symptoms worsen or you develop additional signs (e.g., unexplained weight loss, frequent infections), seek medical care promptly.\n\n4. **Regular follow‑up**  \n   - Repeat HbA1c testing every **6‑12 months** (or as advised) to track changes. Early detection of any rise toward the diabetic range allows timely intervention.\n\n**Bottom line**\n\nYour current HbA1c and symptoms are consistent with prediabetes. While lifestyle modification can markedly reduce the chance of progressing to type 2 diabetes, a definitive evaluation by a qualified healthcare professional is essential to confirm the diagnosis and tailor a management plan.\n\n*This is an educational estimate, not a medical diagnosis. Please consult a qualified healthcare professional.*"
   }
 ]

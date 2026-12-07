@@ -57,12 +57,26 @@ def get_agent():
     global _agent
     with _agent_lock:
         if _agent is None:
-            if not os.getenv("OPENAI_API_KEY"):
-                raise RuntimeError("OPENAI_API_KEY is empty. Add it to the .env file and restart the app.")
+            api_key = os.getenv("OPENAI_API_KEY", "").strip()
+            if not api_key:
+                raise RuntimeError("OPENAI_API_KEY is empty. Add a provider API key to the .env file and restart the app.")
             from langchain_openai import ChatOpenAI
             from tools.tool_registry import ALL_TOOLS
 
-            llm = ChatOpenAI(model=os.getenv("LLM_MODEL", "gpt-4o-mini"), temperature=0)
+            model_name = os.getenv("LLM_MODEL", "gpt-4o-mini").strip()
+            llm_options = {"temperature": 0}
+            if api_key.startswith("gsk_"):
+                # Groq accepts the OpenAI client protocol at this endpoint.
+                # GPT-OSS 120B supports local tool calling on Groq.
+                llm_options["base_url"] = "https://api.groq.com/openai/v1"
+                if not model_name or model_name == "gpt-4o-mini":
+                    model_name = "openai/gpt-oss-120b"
+                log.info("Detected Groq API key; using the Groq OpenAI-compatible endpoint")
+            llm = ChatOpenAI(
+                model=model_name,
+                api_key=api_key,
+                **llm_options,
+            )
             _agent = build_graph(llm, ALL_TOOLS, SYSTEM_PROMPT)
             log.info("Agent built (model=%s)", llm.model_name)
         return _agent
